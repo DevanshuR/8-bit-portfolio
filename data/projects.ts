@@ -19,7 +19,7 @@ export const projectsData = [
   },
   {
     slug: "genai-support-bot",
-    title: "Deploying GenAI to Enable Hyperscaling for Customer Support.",
+    title: "Deploying GenAI for Multi-Lingual Customer Support.",
     tags: ["GenAI", "RAG Pipeline", "Scaling Operations"],
     metrics: [
       { value: "35%", label: "Reduction in Service Requests" },

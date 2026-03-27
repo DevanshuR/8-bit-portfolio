@@ -1,15 +1,9 @@
 // src/app/layout.tsx
 import type { Metadata } from "next";
-import { Inter, VT323 } from "next/font/google";
+import { VT323 } from "next/font/google";
 import "./globals.css";
 
-// 1. Load the modern Sans-Serif font for the heavy reading
-const inter = Inter({ 
-  subsets: ["latin"],
-  variable: "--font-inter", // Creates a CSS variable we can use
-});
-
-// 2. Load the 8-Bit Arcade font for the numbers and tags
+// 1. VT323 for 8-Bit Arcade font for numbers and tags
 const vt323 = VT323({ 
   weight: "400", 
   subsets: ["latin"],
@@ -29,8 +23,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      {/* 3. Apply both font variables to the body so they are available everywhere */}
-      <body className={`${inter.variable} ${vt323.variable} antialiased bg-[#060a0f]`}>
+      {/* 2. Apply font variable to the body so it is available everywhere */}
+      <body className={`${vt323.variable} antialiased bg-[#060a0f]`} style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
         {children}
       </body>
     </html>

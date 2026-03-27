@@ -28,30 +28,30 @@ export default function Home() {
               <h1 className="magazine-title text-white mb-6">
                 Devanshu<br />Rastogi
               </h1>
-              <p className="text-gray-400 text-lg md:text-xl max-w-3xl leading-relaxed">
+              <p className="text-gray-400 text-lg md:text-xl max-w-3xl leading-relaxed" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
                 Building product experiences that scale from zero to one. Specializing in complex technical challenges, market-defining GTM, and infrastructure at the edge.
               </p>
             </div>
 
             {/* Tech Labels - Improved Readability */}
-            <div className="flex gap-12 flex-wrap mb-20">
+            <div className="flex gap-12 flex-wrap mb-20 justify-between">
               <div>
                 <p className="tech-label">LOCATION</p>
                 <p className="tech-label-value">Seattle, WA</p>
               </div>
               <div>
-                <p className="tech-label">STATUS</p>
-                <p className="tech-label-value text-emerald-400">Active</p>
-              </div>
-              <div>
                 <p className="tech-label">EDUCATION</p>
                 <p className="tech-label-value">UW Foster MBA (2027)</p>
+              </div>
+              <div>
+                <p className="tech-label">CURRENT QUEST</p>
+                <p className="tech-label-value text-emerald-400">2-Month Summer Internship for 2026</p>
               </div>
             </div>
           </div>
 
           {/* Index Menu - Redesigned */}
-          <div className="mb-10 -mt-10">
+          <div className="mb-20 -mt-10">
             <h3 className="text-xs font-mono text-emerald-500 uppercase tracking-widest mb-6">
               ✦ Select Your Challenge
             </h3>
@@ -113,13 +113,34 @@ export default function Home() {
               {/* LEFT: Visual Asset Container (5 cols on desktop, full on mobile) */}
               <div className="lg:col-span-5 flex flex-col justify-center items-center lg:items-start">
                 <div className="visual-asset-container h-[450px] md:h-[550px] lg:h-[600px] flex items-center justify-center relative rounded overflow-hidden w-full max-w-sm md:max-w-md lg:max-w-lg">
-                  {/* Conditional rendering for Grid Monetization asset */}
+                  {/* Conditional rendering for visual assets */}
                   {project.slug === 'grid-monetization' ? (
                     <img
                       src="/Grid-Monetization-Asset.gif"
                       alt="Grid Monetization"
                       className="w-full h-full object-cover"
                       style={{ objectPosition: 'center top' }}
+                    />
+                  ) : project.slug === 'k-means-strategy' ? (
+                    <img
+                      src="/Product-Strategy.png"
+                      alt="Product Strategy"
+                      className="w-full h-full object-contain"
+                      style={{ objectPosition: 'center center' }}
+                    />
+                  ) : project.slug === 'genai-support-bot' ? (
+                    <img
+                      src="/GenAI-Support.png"
+                      alt="GenAI Support"
+                      className="w-full h-full object-contain"
+                      style={{ objectPosition: 'center center' }}
+                    />
+                  ) : project.slug === 'neighborhood-charging' ? (
+                    <img
+                      src="/Neighborhood-Charging.png"
+                      alt="Neighborhood Charging"
+                      className="w-full h-full object-contain"
+                      style={{ objectPosition: 'center center', transform: 'scale(1.85)' }}
                     />
                   ) : (
                     <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -146,7 +167,7 @@ export default function Home() {
               <div className="lg:col-span-7 flex flex-col justify-center">
                 
                 {/* Tags */}
-                <div className="flex gap-2 mb-4 flex-wrap">
+                <div className={`flex gap-2 mb-4 flex-wrap ${project.slug === 'k-means-strategy' ? '-mt-[161px]' : project.slug === 'genai-support-bot' ? '-mt-[194px]' : project.slug === 'neighborhood-charging' ? '-mt-[141px]' : '-mt-[69px]'}`}>
                   {project.tags.map((tag, index) => (
                     <span key={index} className="glass-card text-xs px-3 py-2 text-gray-400 font-mono uppercase tracking-wider text-center">
                       {tag}
@@ -209,19 +230,19 @@ export default function Home() {
             {/* Main Content */}
             <div className="lg:col-span-2">
               <div className="space-y-6">
-                <p className="text-gray-300 leading-relaxed text-base">
+                <p className="text-gray-300 leading-relaxed text-base" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
                   I'm a product leader and engineer passionate about building systems that scale. 
                   With a background in machine learning and full-stack development, I've spent the last 5+ years 
                   architecting products that solve complex problems at the edge of technology and business.
                 </p>
                 
-                <p className="text-gray-300 leading-relaxed text-base">
+                <p className="text-gray-300 leading-relaxed text-base" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
                   My expertise spans product strategy, go-to-market execution, and technical leadership. 
                   I believe the best products emerge from deep technical understanding paired with relentless 
                   focus on user needs and business fundamentals.
                 </p>
 
-                <p className="text-gray-300 leading-relaxed text-base">
+                <p className="text-gray-300 leading-relaxed text-base" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
                   Currently pursuing my MBA at University of Washington Foster School of Business, 
                   where I'm diving deeper into strategy, finance, and organizational leadership.
                 </p>
