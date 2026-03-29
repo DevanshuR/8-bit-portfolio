@@ -1,10 +1,24 @@
 // src/app/page.tsx
+'use client';
+
 import { projectsData } from '@/data/projects';
 import Link from 'next/link';
 
 export default function Home() {
   return (
-    <main className="w-full overflow-y-scroll overflow-x-hidden snap-y snap-mandatory bg-[#060a0f] text-gray-300 font-sans">
+    <main className="w-full overflow-y-scroll overflow-x-hidden snap-y snap-mandatory bg-[#060a0f] text-gray-300 font-sans relative">
+      
+      {/* Floating Return to Home Button */}
+      <button
+        onClick={() => {
+          const hero = document.querySelector('section');
+          hero?.scrollIntoView({ behavior: 'smooth' });
+        }}
+        className="fixed bottom-8 right-8 z-50 glass-card px-4 py-3 rounded transition-all hover:scale-110 hover:border-emerald-400 hover:border hover:bg-emerald-950/20 group"
+        aria-label="Return to home"
+      >
+        <span className="text-emerald-500 font-mono text-sm font-bold group-hover:text-emerald-300 transition-colors">↑ HOME</span>
+      </button>
       
       {/* ===== HERO SECTION ===== */}
       <section className="min-h-screen w-full snap-start flex flex-col pt-16 md:pt-20 px-8 md:px-16 pb-0 relative" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
@@ -15,7 +29,7 @@ export default function Home() {
           <div className="absolute top-8 md:top-16 right-8 md:right-16">
             <div className="profile-image-container w-40 h-40 md:w-48 md:h-48">
               <img
-                src="/Picture-of-me.png"
+                src="/Pixelated-Headshot.png"
                 alt="Devanshu Rastogi"
                 className="profile-image"
               />
@@ -55,28 +69,100 @@ export default function Home() {
             <h3 className="text-xs font-mono text-emerald-500 uppercase tracking-widest mb-6">
               ✦ Select Your Challenge
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl">
-              {projectsData.map((project, index) => (
-                <a 
-                  key={project.slug}
-                  href={`#${project.slug}`}
-                  className="group glass-card p-4 transition-all hover:scale-105"
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="text-emerald-500 font-mono text-lg min-w-fit font-bold">
-                      {String(index + 1).padStart(2, '0')}
-                    </div>
-                    <div>
-                      <h4 className="text-white text-sm font-semibold group-hover:text-emerald-400 transition-colors">
-                        {project.title.split('.')[0]}
-                      </h4>
-                      <p className="text-xs text-gray-500 mt-1 line-clamp-1">
-                        {project.context.substring(0, 60)}...
-                      </p>
-                    </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-6xl">
+              {/* Item 1 - k-means-strategy */}
+              <a 
+                key={projectsData[0].slug}
+                href={`#${projectsData[0].slug}`}
+                className="group glass-card p-4 transition-all hover:scale-105 hover:border hover:border-emerald-400 hover:bg-emerald-950/20"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="text-emerald-500 font-mono text-lg min-w-fit font-bold">01</div>
+                  <div>
+                    <h4 className="text-white text-sm font-semibold group-hover:text-emerald-400 transition-colors">
+                      {projectsData[0].title.split('.')[0]}
+                    </h4>
+                    <p className="text-xs text-gray-500 mt-1 line-clamp-1">
+                      {projectsData[0].context.substring(0, 60)}...
+                    </p>
                   </div>
-                </a>
-              ))}
+                </div>
+              </a>
+
+              {/* Item 3 - neighborhood-charging (top right) */}
+              <a 
+                key={projectsData[2].slug}
+                href={`#${projectsData[2].slug}`}
+                className="group glass-card p-4 transition-all hover:scale-105 hover:border hover:border-emerald-400 hover:bg-emerald-950/20"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="text-emerald-500 font-mono text-lg min-w-fit font-bold">03</div>
+                  <div>
+                    <h4 className="text-white text-sm font-semibold group-hover:text-emerald-400 transition-colors">
+                      {projectsData[2].title.split('.')[0]}
+                    </h4>
+                    <p className="text-xs text-gray-500 mt-1 line-clamp-1">
+                      {projectsData[2].context.substring(0, 60)}...
+                    </p>
+                  </div>
+                </div>
+              </a>
+
+              {/* Item 5 - About Me (top right far) */}
+              <a 
+                href="#about-me"
+                className="group glass-card p-4 transition-all hover:scale-105 hover:border hover:border-emerald-400 hover:bg-emerald-950/20"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="text-emerald-500 font-mono text-lg min-w-fit font-bold">05</div>
+                  <div>
+                    <h4 className="text-white text-sm font-semibold group-hover:text-emerald-400 transition-colors">
+                      About Me
+                    </h4>
+                    <p className="text-xs text-gray-500 mt-1 line-clamp-1">
+                      Learn more about my background and journey
+                    </p>
+                  </div>
+                </div>
+              </a>
+
+              {/* Item 2 - genai-support-bot (below 1) */}
+              <a 
+                key={projectsData[1].slug}
+                href={`#${projectsData[1].slug}`}
+                className="group glass-card p-4 transition-all hover:scale-105 hover:border hover:border-emerald-400 hover:bg-emerald-950/20"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="text-emerald-500 font-mono text-lg min-w-fit font-bold">02</div>
+                  <div>
+                    <h4 className="text-white text-sm font-semibold group-hover:text-emerald-400 transition-colors">
+                      {projectsData[1].title.split('.')[0]}
+                    </h4>
+                    <p className="text-xs text-gray-500 mt-1 line-clamp-1">
+                      {projectsData[1].context.substring(0, 60)}...
+                    </p>
+                  </div>
+                </div>
+              </a>
+
+              {/* Item 4 - grid-monetization (below 3) */}
+              <a 
+                key={projectsData[3].slug}
+                href={`#${projectsData[3].slug}`}
+                className="group glass-card p-4 transition-all hover:scale-105 hover:border hover:border-emerald-400 hover:bg-emerald-950/20"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="text-emerald-500 font-mono text-lg min-w-fit font-bold">04</div>
+                  <div>
+                    <h4 className="text-white text-sm font-semibold group-hover:text-emerald-400 transition-colors">
+                      {projectsData[3].title.split('.')[0]}
+                    </h4>
+                    <p className="text-xs text-gray-500 mt-1 line-clamp-1">
+                      {projectsData[3].context.substring(0, 60)}...
+                    </p>
+                  </div>
+                </div>
+              </a>
             </div>
           </div>
         </div>
@@ -103,7 +189,7 @@ export default function Home() {
           key={project.slug} 
           id={project.slug}
           className="min-h-screen w-full snap-start flex flex-col justify-start py-12 md:py-16 px-8 md:px-16 relative"
-          style={project.slug === 'grid-monetization' ? { scrollMarginTop: '-55px' } : {}}
+          style={project.slug === 'grid-monetization' ? { scrollMarginTop: '-55px' } : project.slug === 'k-means-strategy' ? { scrollMarginTop: '-40px' } : project.slug === 'genai-support-bot' ? { scrollMarginTop: '-40px' } : project.slug === 'neighborhood-charging' ? { scrollMarginTop: '-40px' } : {}}
         >
           <div className="max-w-7xl mx-auto w-full h-full flex flex-col">
             
@@ -176,7 +262,7 @@ export default function Home() {
                 </div>
 
                 {/* Title */}
-                <h2 className="magazine-title text-white mb-4 leading-tight text-3xl md:text-4xl">
+                <h2 className="magazine-title text-white mb-4 leading-tight text-2xl md:text-3xl">
                   {project.title}
                 </h2>
 
@@ -213,7 +299,7 @@ export default function Home() {
       ))}
 
       {/* ===== ABOUT SECTION ===== */}
-      <section id="about-me" className="min-h-screen w-full snap-start flex flex-col justify-center py-16 md:py-32 px-8 md:px-16 relative">
+      <section id="about-me" className="min-h-screen w-full snap-start flex flex-col justify-center py-16 md:py-32 px-8 md:px-16 relative" style={{ scrollMarginTop: '-95px' }}>
         <div className="max-w-5xl mx-auto w-full">
           
           {/* Section Title */}
@@ -231,20 +317,24 @@ export default function Home() {
             <div className="lg:col-span-2">
               <div className="space-y-6">
                 <p className="text-gray-300 leading-relaxed text-base" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
-                  I'm a product leader and engineer passionate about building systems that scale. 
+                  I'm a product leader and engineer obsessed with building systems that scale from zero to one. 
                   With a background in machine learning and full-stack development, I've spent the last 5+ years 
-                  architecting products that solve complex problems at the edge of technology and business.
+                  architecting products that solve complex problems at the intersection of technology and business—the kind 
+                  that require both technical rigor and relentless discipline.
                 </p>
                 
                 <p className="text-gray-300 leading-relaxed text-base" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
-                  My expertise spans product strategy, go-to-market execution, and technical leadership. 
-                  I believe the best products emerge from deep technical understanding paired with relentless 
-                  focus on user needs and business fundamentals.
+                  The grit required to build at scale mirrors the discipline I've cultivated as an endurance athlete. 
+                  Running a 4:58 marathon and training for an Ironman 70.3 taught me that high-impact outcomes demand 
+                  months of deliberate preparation, resilience through setbacks, and the mental toughness to execute 
+                  when fatigue sets in. I apply this same stamina to product strategy, go-to-market execution, and 
+                  technical leadership—staying focused on the fundamentals while others chase shortcuts.
                 </p>
 
                 <p className="text-gray-300 leading-relaxed text-base" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
                   Currently pursuing my MBA at University of Washington Foster School of Business, 
-                  where I'm diving deeper into strategy, finance, and organizational leadership.
+                  where I'm diving deeper into strategy, finance, and organizational leadership—building the mental models 
+                  to lead at scale.
                 </p>
               </div>
 
