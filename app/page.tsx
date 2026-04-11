@@ -172,10 +172,14 @@ export default function Home() {
         </div>
 
         {/* Scroll Indicator - 8-bit Pixelated Arrow */}
-        <div className="absolute bottom-28 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50 hover:opacity-100 transition-opacity">
-          <div className="w-8 h-8 rounded-full border-2 border-emerald-500 flex items-center justify-center">
+        <Link 
+          href="/projects/k-means-strategy"
+          className="absolute bottom-28 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50 hover:opacity-100 transition-opacity cursor-pointer"
+          aria-label="Go to K Means Strategy project"
+        >
+          <div className="w-8 h-8 rounded-full border-2 border-emerald-500 flex items-center justify-center hover:border-emerald-300 transition-colors">
             <svg 
-              className="w-4 h-4 text-emerald-500" 
+              className="w-4 h-4 text-emerald-500 hover:text-emerald-300 transition-colors" 
               fill="currentColor" 
               viewBox="0 0 24 24"
               strokeWidth="2"
@@ -184,7 +188,7 @@ export default function Home() {
               <path d="M7 10l5 5 5-5z" />
             </svg>
           </div>
-        </div>
+        </Link>
 
         {/* Static Marquee Banner - Fixed at Bottom */}
         <div className="marquee-static w-screen -mx-8 md:-mx-16 mt-auto -mb-[-50px]">
