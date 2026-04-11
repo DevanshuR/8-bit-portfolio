@@ -117,10 +117,16 @@
 }
 
 @keyframes profileBounce {
-  0%, 100% {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 1;
     transform: translateY(0) scale(1);
   }
   50% {
+    opacity: 1;
     transform: translateY(-12px) scale(1.02);
   }
 }
@@ -336,31 +342,8 @@
     transition: all 0.3s ease;
   }
 
-  .glitch-effect:hover::before {
-    content: attr(data-glitch);
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background: inherit;
-    color: rgba(16, 185, 129, 0.8);
+  .glitch-effect:hover {
     animation: glitchLeft 0.3s infinite;
-    opacity: 0.8;
-  }
-
-  .glitch-effect:hover::after {
-    content: attr(data-glitch);
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background: inherit;
-    color: rgba(236, 72, 153, 0.8);
-    animation: glitchRight 0.3s infinite;
-    opacity: 0.8;
-    animation-delay: 0.15s;
   }
 
   /* Refined pixel-border: solid hardware-like aesthetic */

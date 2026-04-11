@@ -207,7 +207,6 @@ export default function Home() {
                       src="/Grid-Monetization-Asset.gif"
                       alt="Grid Monetization"
                       className="w-full h-full object-cover glitch-effect"
-                      data-glitch="Grid Monetization"
                       style={{ objectPosition: 'center top' }}
                     />
                   ) : project.slug === 'k-means-strategy' ? (
@@ -215,7 +214,6 @@ export default function Home() {
                       src="/Product-Strategy.png"
                       alt="Product Strategy"
                       className="w-full h-full object-contain glitch-effect"
-                      data-glitch="Product Strategy"
                       style={{ objectPosition: 'center center' }}
                     />
                   ) : project.slug === 'genai-support-bot' ? (
@@ -223,7 +221,6 @@ export default function Home() {
                       src="/GenAI-Support.png"
                       alt="GenAI Support"
                       className="w-full h-full object-contain glitch-effect"
-                      data-glitch="GenAI Support"
                       style={{ objectPosition: 'center center' }}
                     />
                   ) : project.slug === 'neighborhood-charging' ? (
@@ -231,7 +228,6 @@ export default function Home() {
                       src="/Neighborhood-Charging.png"
                       alt="Neighborhood Charging"
                       className="w-full h-full object-contain glitch-effect"
-                      data-glitch="EV Charging"
                       style={{ objectPosition: 'center center', transform: 'scale(1.85)' }}
                     />
                   ) : (
