@@ -172,10 +172,9 @@ export default function Home() {
         </div>
 
         {/* Scroll Indicator - Bouncing Arrow */}
-        <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
-          <span className="text-emerald-500 text-sm font-mono">scroll</span>
+        <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 animate-bounce opacity-60 hover:opacity-100 transition-opacity">
           <svg 
-            className="w-6 h-6 text-emerald-500" 
+            className="w-5 h-5 text-emerald-500" 
             fill="none" 
             stroke="currentColor" 
             viewBox="0 0 24 24"
