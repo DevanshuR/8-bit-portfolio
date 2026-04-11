@@ -35,17 +35,23 @@ export default function AnimatedMetric({ value, label, delay = 0 }: AnimatedMetr
   useEffect(() => {
     if (!isVisible) return;
 
-    // Match numbers including decimals (e.g., 3.6 or just 175)
+    // Match the full pattern: prefix (optional) + number (with optional decimal) + suffix (optional)
+    // e.g., "$3.6M", ">$6M", "$175M+", "100%", "3-Way"
     const numericMatch = value.match(/(\d+\.?\d*)/);
     if (!numericMatch) {
+      // No numeric value to animate, just show as-is
       setDisplayValue(value);
       return;
     }
 
-    const targetNumber = parseFloat(numericMatch[0]);
-    const hasDecimal = numericMatch[0].includes('.');
-    const decimalPlaces = hasDecimal ? numericMatch[0].split('.')[1].length : 0;
-    const suffix = value.replace(/\d+\.?\d*/, '');
+    const numericValue = numericMatch[0];
+    const numericIndex = value.indexOf(numericValue);
+    const prefix = value.substring(0, numericIndex);
+    const suffix = value.substring(numericIndex + numericValue.length);
+    
+    const targetNumber = parseFloat(numericValue);
+    const hasDecimal = numericValue.includes('.');
+    const decimalPlaces = hasDecimal ? numericValue.split('.')[1].length : 0;
     const duration = 1500; // 1.5 seconds
     const startTime = Date.now() + delay;
 
@@ -60,7 +66,7 @@ export default function AnimatedMetric({ value, label, delay = 0 }: AnimatedMetr
         ? currentNumber.toFixed(decimalPlaces)
         : Math.floor(currentNumber);
       
-      setDisplayValue(`${displayNumber}${suffix}`);
+      setDisplayValue(`${prefix}${displayNumber}${suffix}`);
 
       if (progress < 1) {
         requestAnimationFrame(animateNumber);
