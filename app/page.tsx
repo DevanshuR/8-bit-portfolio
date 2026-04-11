@@ -4,8 +4,11 @@
 import { projectsData } from '@/data/projects';
 import Link from 'next/link';
 import AnimatedMetric from '@/components/AnimatedMetric';
+import { useSnapScroll } from '@/hooks/useSnapScroll';
 
 export default function Home() {
+  useSnapScroll();
+  
   return (
     <main className="w-full h-screen overflow-y-scroll overflow-x-hidden bg-[#060a0f] text-gray-300 font-sans relative scanlines">
       
