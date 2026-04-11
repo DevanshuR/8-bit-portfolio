@@ -172,8 +172,8 @@ export default function Home() {
         </div>
 
         {/* Scroll Indicator - 8-bit Pixelated Arrow */}
-        <Link 
-          href="/projects/k-means-strategy"
+        <a 
+          href="#k-means-strategy"
           className="absolute bottom-28 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50 hover:opacity-100 transition-opacity cursor-pointer"
           aria-label="Go to K Means Strategy project"
         >
@@ -188,7 +188,7 @@ export default function Home() {
               <path d="M7 10l5 5 5-5z" />
             </svg>
           </div>
-        </Link>
+        </a>
 
         {/* Static Marquee Banner - Fixed at Bottom */}
         <div className="marquee-static w-screen -mx-8 md:-mx-16 mt-auto -mb-[-50px]">
