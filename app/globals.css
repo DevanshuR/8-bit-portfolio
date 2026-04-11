@@ -542,23 +542,12 @@ section:first-of-type .marquee-static {
   }
   /* ===== SNAP SCROLLING ENHANCEMENTS ===== */
   
-  /* Main scroll container - proximity snap for flexible full-page snapping */
-  .snap-y {
-    scroll-behavior: smooth;
-    scroll-snap-type: y proximity;
-    overscroll-behavior: contain;
-  }
-
-  /* Each section snaps gently - proximity allows more natural scrolling */
-  .snap-start {
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
-  }
-
-  /* Smooth scroll behavior for anchor links */
+  /* Smooth scroll behavior for all scrolling and anchor links */
   html {
     scroll-behavior: smooth;
   }
+
+  /* Removed aggressive snap scrolling - using natural smooth scrolling instead */
 }
 
 /* ===== Link Styles ===== */

@@ -7,7 +7,7 @@ import AnimatedMetric from '@/components/AnimatedMetric';
 
 export default function Home() {
   return (
-    <main className="w-full overflow-y-scroll overflow-x-hidden snap-y snap-mandatory bg-[#060a0f] text-gray-300 font-sans relative scanlines">
+    <main className="w-full overflow-y-scroll overflow-x-hidden bg-[#060a0f] text-gray-300 font-sans relative scanlines">
       
       {/* Floating Return to Home Button */}
       <button
@@ -22,7 +22,7 @@ export default function Home() {
       </button>
       
       {/* ===== HERO SECTION ===== */}
-      <section className="min-h-screen w-full snap-start flex flex-col pt-16 md:pt-20 px-8 md:px-16 pb-0 relative" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
+      <section className="min-h-screen w-full flex flex-col pt-16 md:pt-20 px-8 md:px-16 pb-0 relative" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start' }}>
         
         {/* Top Content Wrapper */}
         <div className="flex-1">
@@ -189,7 +189,7 @@ export default function Home() {
         <section 
           key={project.slug} 
           id={project.slug}
-          className="min-h-screen w-full snap-start flex flex-col justify-start py-12 md:py-16 px-8 md:px-16 relative"
+          className="min-h-screen w-full flex flex-col justify-start py-12 md:py-16 px-8 md:px-16 relative"
           style={project.slug === 'grid-monetization' ? { scrollMarginTop: '-55px' } : project.slug === 'k-means-strategy' ? { scrollMarginTop: '-40px' } : project.slug === 'genai-support-bot' ? { scrollMarginTop: '-40px' } : project.slug === 'neighborhood-charging' ? { scrollMarginTop: '-40px' } : {}}
         >
           <div className="max-w-7xl mx-auto w-full h-full flex flex-col">
@@ -302,7 +302,7 @@ export default function Home() {
       ))}
 
       {/* ===== ABOUT SECTION ===== */}
-      <section id="about-me" className="min-h-screen w-full snap-start flex flex-col justify-center py-16 md:py-32 px-8 md:px-16 relative" style={{ scrollMarginTop: '-95px' }}>
+      <section id="about-me" className="min-h-screen w-full flex flex-col justify-center py-16 md:py-32 px-8 md:px-16 relative" style={{ scrollMarginTop: '-95px' }}>
         <div className="max-w-5xl mx-auto w-full">
           
           {/* Section Title */}
