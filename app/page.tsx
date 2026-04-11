@@ -4,7 +4,6 @@
 import { projectsData } from '@/data/projects';
 import Link from 'next/link';
 import AnimatedMetric from '@/components/AnimatedMetric';
-import ParallaxImage from '@/components/ParallaxImage';
 
 export default function Home() {
   return (
@@ -200,34 +199,34 @@ export default function Home() {
               
               {/* LEFT: Visual Asset Container (5 cols on desktop, full on mobile) */}
               <div className="lg:col-span-5 flex flex-col justify-center items-center lg:items-start">
-                <div className="visual-asset-container h-[450px] md:h-[550px] lg:h-[600px] flex items-center justify-center relative rounded overflow-hidden w-full max-w-sm md:max-w-md lg:max-w-lg parallax-zoom">
+                <div className="visual-asset-container h-[450px] md:h-[550px] lg:h-[600px] flex items-center justify-center relative rounded overflow-hidden w-full max-w-sm md:max-w-md lg:max-w-lg">
                   {/* Conditional rendering for visual assets */}
                   {project.slug === 'grid-monetization' ? (
                     <img
                       src="/Grid-Monetization-Asset.gif"
                       alt="Grid Monetization"
-                      className="w-full h-full object-cover glitch-effect"
+                      className="w-full h-full object-cover"
                       style={{ objectPosition: 'center top' }}
                     />
                   ) : project.slug === 'k-means-strategy' ? (
                     <img
                       src="/Product-Strategy.png"
                       alt="Product Strategy"
-                      className="w-full h-full object-contain glitch-effect"
+                      className="w-full h-full object-contain"
                       style={{ objectPosition: 'center center' }}
                     />
                   ) : project.slug === 'genai-support-bot' ? (
                     <img
                       src="/GenAI-Support.png"
                       alt="GenAI Support"
-                      className="w-full h-full object-contain glitch-effect"
+                      className="w-full h-full object-contain"
                       style={{ objectPosition: 'center center' }}
                     />
                   ) : project.slug === 'neighborhood-charging' ? (
                     <img
                       src="/Neighborhood-Charging.png"
                       alt="Neighborhood Charging"
-                      className="w-full h-full object-contain glitch-effect"
+                      className="w-full h-full object-contain"
                       style={{ objectPosition: 'center center', transform: 'scale(1.85)' }}
                     />
                   ) : (
