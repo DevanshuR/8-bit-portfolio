@@ -171,21 +171,17 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Scroll Indicator - Bouncing Arrow */}
-        <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 animate-bounce opacity-60 hover:opacity-100 transition-opacity">
-          <svg 
-            className="w-5 h-5 text-emerald-500" 
-            fill="none" 
-            stroke="currentColor" 
-            viewBox="0 0 24 24"
-          >
-            <path 
-              strokeLinecap="round" 
-              strokeLinejoin="round" 
-              strokeWidth={2} 
-              d="M19 14l-7 7m0 0l-7-7m7 7V3" 
-            />
-          </svg>
+        {/* Scroll Indicator - 8-bit Pixelated Arrow */}
+        <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50 hover:opacity-100 transition-opacity">
+          <div className="w-6 h-6 rounded-full border border-emerald-500 flex items-center justify-center">
+            <svg 
+              className="w-3 h-3 text-emerald-500" 
+              fill="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path d="M7 10l5 5 5-5z" />
+            </svg>
+          </div>
         </div>
 
         {/* Static Marquee Banner - Fixed at Bottom */}
