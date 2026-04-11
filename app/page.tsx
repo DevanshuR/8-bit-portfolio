@@ -3,6 +3,7 @@
 
 import { projectsData } from '@/data/projects';
 import Link from 'next/link';
+import AnimatedMetric from '@/components/AnimatedMetric';
 
 export default function Home() {
   return (
@@ -241,10 +242,12 @@ export default function Home() {
                 {/* Metrics Below Visual - Clean Layout */}
                 <div className="mt-[21px] flex flex-wrap gap-3 w-full max-w-sm md:max-w-md lg:max-w-lg">
                   {project.metrics.map((metric, index) => (
-                    <div key={index} className="metric-compact">
-                      <div className="metric-value">{metric.value}</div>
-                      <div className="metric-label">{metric.label}</div>
-                    </div>
+                    <AnimatedMetric
+                      key={index}
+                      value={metric.value}
+                      label={metric.label}
+                      delay={index * 150}
+                    />
                   ))}
                 </div>
               </div>
@@ -262,12 +265,12 @@ export default function Home() {
                 </div>
 
                 {/* Title */}
-                <h2 className="magazine-title text-white mb-4 leading-tight text-2xl md:text-3xl">
+                <h2 className="magazine-title text-white mb-4 leading-tight text-2xl md:text-3xl animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
                   {project.title}
                 </h2>
 
                 {/* Problem */}
-                <div className="mb-6">
+                <div className="mb-6 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
                   <h3 className="text-xs font-mono text-emerald-500 uppercase tracking-widest mb-2">The Challenge</h3>
                   <p className="text-gray-300 leading-relaxed text-sm">
                     {project.context}
