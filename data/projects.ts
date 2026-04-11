@@ -55,7 +55,7 @@ export const projectsData = [
     tags: ["Pricing Strategy", "Monetization", "Data Analytics"],
     metrics: [
       { value: "$3.6M", label: "Revenue in 12 months" },
-      { value: ">$6M", label: "Projected Year 2 Revenue" },
+      { value: "$6M+", label: "Projected Year 2 Revenue" },
       { value: "150+", label: "Cities with Infrastructure" }
     ],
     context: "Despite having the largest EV fast-charging network in India, charging was viewed as a free accessory and a massive cost center. To sustain and scale the business, we had to monetize the network without alienating a customer base that expected free lifetime charging.",
