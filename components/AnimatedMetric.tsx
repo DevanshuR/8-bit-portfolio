@@ -43,6 +43,8 @@ export default function AnimatedMetric({ value, label, delay = 0 }: AnimatedMetr
     }
 
     const targetNumber = parseFloat(numericMatch[0]);
+    const hasDecimal = numericMatch[0].includes('.');
+    const decimalPlaces = hasDecimal ? numericMatch[0].split('.')[1].length : 0;
     const suffix = value.replace(/\d+\.?\d*/, '');
     const duration = 1500; // 1.5 seconds
     const startTime = Date.now() + delay;
@@ -52,8 +54,13 @@ export default function AnimatedMetric({ value, label, delay = 0 }: AnimatedMetr
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
 
-      const currentNumber = Math.floor(progress * targetNumber);
-      setDisplayValue(`${currentNumber}${suffix}`);
+      const currentNumber = progress * targetNumber;
+      // Format with proper decimal places if needed
+      const displayNumber = hasDecimal 
+        ? currentNumber.toFixed(decimalPlaces)
+        : Math.floor(currentNumber);
+      
+      setDisplayValue(`${displayNumber}${suffix}`);
 
       if (progress < 1) {
         requestAnimationFrame(animateNumber);
