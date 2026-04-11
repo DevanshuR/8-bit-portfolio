@@ -93,6 +93,113 @@
   }
 }
 
+/* PHASE 2: HERO ENTRANCE ANIMATIONS */
+@keyframes heroLineLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroLineRight {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes profileBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.02);
+  }
+}
+
+/* PHASE 2: IMAGE PARALLAX & ZOOM */
+@keyframes parallaxZoom {
+  0% {
+    transform: scale(1) translateZ(0);
+  }
+  100% {
+    transform: scale(1.08) translateZ(0);
+  }
+}
+
+/* PHASE 2: ARCADE/RETRO EFFECTS */
+@keyframes scanlines {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 4px;
+  }
+}
+
+@keyframes pixelGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.3), inset 0 0 8px rgba(16, 185, 129, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(16, 185, 129, 0.6), inset 0 0 12px rgba(16, 185, 129, 0.2);
+  }
+}
+
+@keyframes glitchLeft {
+  0%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+  20% {
+    clip-path: inset(0 0 65% 0);
+    transform: translateX(-3px);
+  }
+  40% {
+    clip-path: inset(28% 0 0 0);
+    transform: translateX(3px);
+  }
+  60% {
+    clip-path: inset(44% 0 37% 0);
+    transform: translateX(-2px);
+  }
+  80% {
+    clip-path: inset(12% 0 58% 0);
+    transform: translateX(2px);
+  }
+}
+
+@keyframes glitchRight {
+  0%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+  20% {
+    clip-path: inset(37% 0 25% 0);
+    transform: translateX(3px);
+  }
+  40% {
+    clip-path: inset(3% 0 58% 0);
+    transform: translateX(-3px);
+  }
+  60% {
+    clip-path: inset(22% 0 20% 0);
+    transform: translateX(3px);
+  }
+  80% {
+    clip-path: inset(56% 0 12% 0);
+    transform: translateX(-2px);
+  }
+}
+
 @layer utilities {
   /* Glass card effect with backdrop blur */
   .glass-card {
@@ -163,6 +270,98 @@
   .glass-card-animated {
     background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+  }
+
+  /* ===== PHASE 2: HERO ENTRANCE UTILITIES ===== */
+  .animate-hero-left {
+    animation: heroLineLeft 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-hero-right {
+    animation: heroLineRight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-profile-bounce {
+    animation: profileBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+  }
+
+  /* Hero entrance delay variants */
+  .hero-delay-1 {
+    animation-delay: 0.1s;
+  }
+
+  .hero-delay-2 {
+    animation-delay: 0.25s;
+  }
+
+  .hero-delay-3 {
+    animation-delay: 0.4s;
+  }
+
+  /* ===== PHASE 2: PARALLAX & ZOOM UTILITIES ===== */
+  .parallax-zoom {
+    transition: transform 0.5s ease-out;
+  }
+
+  .parallax-zoom.scrolling {
+    animation: parallaxZoom 0.6s ease-out forwards;
+  }
+
+  /* ===== PHASE 2: ARCADE EFFECTS UTILITIES ===== */
+  .scanlines {
+    position: relative;
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+    background-position: 0 0;
+    animation: scanlines 8s linear infinite;
+  }
+
+  .pixel-glow {
+    animation: pixelGlow 2s ease-in-out infinite;
+  }
+
+  .glitch-effect {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .glitch-effect:hover::before {
+    content: attr(data-glitch);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    color: rgba(16, 185, 129, 0.8);
+    animation: glitchLeft 0.3s infinite;
+    opacity: 0.8;
+  }
+
+  .glitch-effect:hover::after {
+    content: attr(data-glitch);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    color: rgba(236, 72, 153, 0.8);
+    animation: glitchRight 0.3s infinite;
+    opacity: 0.8;
+    animation-delay: 0.15s;
+  }
 
   /* Refined pixel-border: solid hardware-like aesthetic */
   .pixel-border {

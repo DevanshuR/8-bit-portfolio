@@ -4,10 +4,11 @@
 import { projectsData } from '@/data/projects';
 import Link from 'next/link';
 import AnimatedMetric from '@/components/AnimatedMetric';
+import ParallaxImage from '@/components/ParallaxImage';
 
 export default function Home() {
   return (
-    <main className="w-full overflow-y-scroll overflow-x-hidden snap-y snap-mandatory bg-[#060a0f] text-gray-300 font-sans relative">
+    <main className="w-full overflow-y-scroll overflow-x-hidden snap-y snap-mandatory bg-[#060a0f] text-gray-300 font-sans relative scanlines">
       
       {/* Floating Return to Home Button */}
       <button
@@ -27,8 +28,8 @@ export default function Home() {
         {/* Top Content Wrapper */}
         <div className="flex-1">
           {/* Visual Placeholder - Upper Right */}
-          <div className="absolute top-8 md:top-16 right-8 md:right-16">
-            <div className="profile-image-container w-40 h-40 md:w-48 md:h-48">
+          <div className="absolute top-8 md:top-16 right-8 md:right-16 animate-profile-bounce hero-delay-3">
+            <div className="profile-image-container w-40 h-40 md:w-48 md:h-48 pixel-glow">
               <img
                 src="/Pixelated-Headshot.png"
                 alt="Devanshu Rastogi"
@@ -39,7 +40,7 @@ export default function Home() {
           
           {/* Hero Content */}
           <div className="max-w-5xl mb-12">
-            <div className="mb-16">
+            <div className="mb-16 animate-hero-left hero-delay-1">
               <h1 className="magazine-title text-white mb-6">
                 Devanshu<br />Rastogi
               </h1>
@@ -49,7 +50,7 @@ export default function Home() {
             </div>
 
             {/* Tech Labels - Improved Readability */}
-            <div className="flex gap-12 flex-wrap mb-20 justify-between">
+            <div className="flex gap-12 flex-wrap mb-20 justify-between animate-hero-right hero-delay-2">
               <div>
                 <p className="tech-label">LOCATION</p>
                 <p className="tech-label-value">Seattle, WA</p>
@@ -199,34 +200,38 @@ export default function Home() {
               
               {/* LEFT: Visual Asset Container (5 cols on desktop, full on mobile) */}
               <div className="lg:col-span-5 flex flex-col justify-center items-center lg:items-start">
-                <div className="visual-asset-container h-[450px] md:h-[550px] lg:h-[600px] flex items-center justify-center relative rounded overflow-hidden w-full max-w-sm md:max-w-md lg:max-w-lg">
+                <div className="visual-asset-container h-[450px] md:h-[550px] lg:h-[600px] flex items-center justify-center relative rounded overflow-hidden w-full max-w-sm md:max-w-md lg:max-w-lg parallax-zoom">
                   {/* Conditional rendering for visual assets */}
                   {project.slug === 'grid-monetization' ? (
                     <img
                       src="/Grid-Monetization-Asset.gif"
                       alt="Grid Monetization"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover glitch-effect"
+                      data-glitch="Grid Monetization"
                       style={{ objectPosition: 'center top' }}
                     />
                   ) : project.slug === 'k-means-strategy' ? (
                     <img
                       src="/Product-Strategy.png"
                       alt="Product Strategy"
-                      className="w-full h-full object-contain"
+                      className="w-full h-full object-contain glitch-effect"
+                      data-glitch="Product Strategy"
                       style={{ objectPosition: 'center center' }}
                     />
                   ) : project.slug === 'genai-support-bot' ? (
                     <img
                       src="/GenAI-Support.png"
                       alt="GenAI Support"
-                      className="w-full h-full object-contain"
+                      className="w-full h-full object-contain glitch-effect"
+                      data-glitch="GenAI Support"
                       style={{ objectPosition: 'center center' }}
                     />
                   ) : project.slug === 'neighborhood-charging' ? (
                     <img
                       src="/Neighborhood-Charging.png"
                       alt="Neighborhood Charging"
-                      className="w-full h-full object-contain"
+                      className="w-full h-full object-contain glitch-effect"
+                      data-glitch="EV Charging"
                       style={{ objectPosition: 'center center', transform: 'scale(1.85)' }}
                     />
                   ) : (
