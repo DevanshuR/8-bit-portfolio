@@ -35,14 +35,15 @@ export default function AnimatedMetric({ value, label, delay = 0 }: AnimatedMetr
   useEffect(() => {
     if (!isVisible) return;
 
-    const numericMatch = value.match(/\d+/);
+    // Match numbers including decimals (e.g., 3.6 or just 175)
+    const numericMatch = value.match(/(\d+\.?\d*)/);
     if (!numericMatch) {
       setDisplayValue(value);
       return;
     }
 
-    const targetNumber = parseInt(numericMatch[0]);
-    const suffix = value.replace(/\d+/, '');
+    const targetNumber = parseFloat(numericMatch[0]);
+    const suffix = value.replace(/\d+\.?\d*/, '');
     const duration = 1500; // 1.5 seconds
     const startTime = Date.now() + delay;
 

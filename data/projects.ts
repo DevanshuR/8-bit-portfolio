@@ -38,7 +38,7 @@ export const projectsData = [
     title: "Market Sizing & 0-to-1 Building for Neighborhood Charging.",
     tags: ["Market Sizing", "0-to-1", "Hardware Strategy"],
     metrics: [
-      { value: "$170M+", label: "TAM Identified" },
+      { value: "$175M+", label: "TAM Identified" },
       { value: "100%", label: "Leadership Buy-In" },
       { value: "3-Way", label: "Win for Users, Residents & Ather" }
     ],
