@@ -540,6 +540,25 @@ section:first-of-type .marquee-static {
   .font-mono {
     font-family: 'VT323', monospace;
   }
+  /* ===== SNAP SCROLLING ENHANCEMENTS ===== */
+  
+  /* Main scroll container - mandatory snap for full-page snapping */
+  .snap-y {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+    overscroll-behavior: contain;
+  }
+
+  /* Each section snaps to top and must stop */
+  .snap-start {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* Smooth scroll behavior for anchor links */
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* ===== Link Styles ===== */
