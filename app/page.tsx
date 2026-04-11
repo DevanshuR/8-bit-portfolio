@@ -172,7 +172,7 @@ export default function Home() {
         </div>
 
         {/* Scroll Indicator - 8-bit Pixelated Arrow */}
-        <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50 hover:opacity-100 transition-opacity">
+        <div className="absolute bottom-28 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50 hover:opacity-100 transition-opacity">
           <div className="w-8 h-8 rounded-full border-2 border-emerald-500 flex items-center justify-center">
             <svg 
               className="w-4 h-4 text-emerald-500" 
