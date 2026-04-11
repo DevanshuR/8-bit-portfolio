@@ -171,6 +171,24 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Scroll Indicator - Bouncing Arrow */}
+        <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+          <span className="text-emerald-500 text-sm font-mono">scroll</span>
+          <svg 
+            className="w-6 h-6 text-emerald-500" 
+            fill="none" 
+            stroke="currentColor" 
+            viewBox="0 0 24 24"
+          >
+            <path 
+              strokeLinecap="round" 
+              strokeLinejoin="round" 
+              strokeWidth={2} 
+              d="M19 14l-7 7m0 0l-7-7m7 7V3" 
+            />
+          </svg>
+        </div>
+
         {/* Static Marquee Banner - Fixed at Bottom */}
         <div className="marquee-static w-screen -mx-8 md:-mx-16 mt-auto -mb-[-50px]">
           <div className="flex gap-8 items-center px-8 md:px-16 py-0 justify-center flex-nowrap">
