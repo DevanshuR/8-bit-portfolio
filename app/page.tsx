@@ -173,11 +173,13 @@ export default function Home() {
 
         {/* Scroll Indicator - 8-bit Pixelated Arrow */}
         <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50 hover:opacity-100 transition-opacity">
-          <div className="w-6 h-6 rounded-full border border-emerald-500 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full border-2 border-emerald-500 flex items-center justify-center">
             <svg 
-              className="w-3 h-3 text-emerald-500" 
+              className="w-4 h-4 text-emerald-500" 
               fill="currentColor" 
               viewBox="0 0 24 24"
+              strokeWidth="2"
+              stroke="currentColor"
             >
               <path d="M7 10l5 5 5-5z" />
             </svg>
