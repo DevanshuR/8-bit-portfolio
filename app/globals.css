@@ -540,14 +540,24 @@ section:first-of-type .marquee-static {
   .font-mono {
     font-family: 'VT323', monospace;
   }
-  /* ===== SNAP SCROLLING ENHANCEMENTS ===== */
+  /* ===== SNAP SCROLLING ===== */
   
+  /* Main scroll container - smooth snapping */
+  main {
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+  }
+
+  /* Each section is a snap point */
+  section {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+  }
+
   /* Smooth scroll behavior for all scrolling and anchor links */
   html {
     scroll-behavior: smooth;
   }
-
-  /* Removed aggressive snap scrolling - using natural smooth scrolling instead */
 }
 
 /* ===== Link Styles ===== */

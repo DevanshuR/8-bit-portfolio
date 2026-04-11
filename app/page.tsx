@@ -7,7 +7,7 @@ import AnimatedMetric from '@/components/AnimatedMetric';
 
 export default function Home() {
   return (
-    <main className="w-full overflow-y-scroll overflow-x-hidden bg-[#060a0f] text-gray-300 font-sans relative scanlines">
+    <main className="w-full h-screen overflow-y-scroll overflow-x-hidden bg-[#060a0f] text-gray-300 font-sans relative scanlines">
       
       {/* Floating Return to Home Button */}
       <button
